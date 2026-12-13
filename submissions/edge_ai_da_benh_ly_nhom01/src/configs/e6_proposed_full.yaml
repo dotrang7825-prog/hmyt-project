@@ -1,0 +1,7 @@
+# [ĐỀ XUẤT ĐẦY ĐỦ] ConvNeXt-T + xattn + FiLM lâm sàng + nhãn phụ mức mắt + ASL + ngưỡng theo lớp
+_base_: base.yaml
+name: e6_proposed_full
+model: {fusion: xattn, clinical: film, aux_eye: true}
+data: {swap_prob: 0.5, clin_dropout: 0.1}
+train: {loss: asl, aux_weight: 0.3}
+eval: {tune_thresholds: true}

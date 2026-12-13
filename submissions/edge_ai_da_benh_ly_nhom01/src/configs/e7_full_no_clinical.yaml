@@ -1,0 +1,5 @@
+# [BỎ-MỘT] E6 bỏ dữ liệu lâm sàng -> đóng góp riêng của tuổi/giới
+_base_: e6_proposed_full.yaml
+name: e7_full_no_clinical
+model: {clinical: none}
+data: {clin_dropout: 0.0}

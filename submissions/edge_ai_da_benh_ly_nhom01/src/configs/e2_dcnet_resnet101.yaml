@@ -1,0 +1,4 @@
+# [BÀI GỐC] He et al. 2021 [9] – DCNet: ResNet-101 + tương quan dày đặc hai mắt
+_base_: base.yaml
+name: e2_dcnet_resnet101
+model: {backbone: resnet101.tv_in1k, fusion: dcnet, drop_path: 0.0}

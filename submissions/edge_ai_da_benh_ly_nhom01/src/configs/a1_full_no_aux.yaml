@@ -1,0 +1,5 @@
+# [BỎ-MỘT] E6 bỏ nhãn phụ mức mắt
+_base_: e6_proposed_full.yaml
+name: a1_full_no_aux
+model: {aux_eye: false}
+train: {aux_weight: 0.0}

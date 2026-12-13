@@ -1,0 +1,56 @@
+{
+  "name": "a3_full_dcnet_fusion",
+  "seed": 42,
+  "output_root": "runs",
+  "data": {
+    "annotations": "/kaggle/input/datasets/andrewmvd/ocular-disease-recognition-odir5k/ODIR-5K/ODIR-5K/data.xlsx",
+    "image_dir": "cache/img512",
+    "img_size": 448,
+    "n_folds": 3,
+    "val_frac": 0.1,
+    "split_file": "runs/splits.csv",
+    "drop_bad_images": true,
+    "mirror_right": true,
+    "clin_dropout": 0.1,
+    "swap_prob": 0.5,
+    "num_workers": 4,
+    "limit": null
+  },
+  "model": {
+    "backbone": "convnext_tiny.fb_in1k",
+    "pretrained": true,
+    "freeze_backbone": false,
+    "fusion": "dcnet",
+    "clinical": "film",
+    "aux_eye": true,
+    "dropout": 0.3,
+    "drop_path": 0.1,
+    "xattn_layers": 2,
+    "xattn_dim": 256
+  },
+  "train": {
+    "epochs": 30,
+    "patience": 6,
+    "batch_size": 16,
+    "accum_steps": 1,
+    "lr_backbone": 0.0001,
+    "lr_head": 0.001,
+    "weight_decay": 0.05,
+    "warmup_epochs": 1,
+    "loss": "asl",
+    "asl": {
+      "gamma_neg": 4.0,
+      "gamma_pos": 0.0,
+      "clip": 0.05
+    },
+    "pos_weight": false,
+    "aux_weight": 0.3,
+    "amp": true,
+    "clip_grad": 5.0
+  },
+  "eval": {
+    "tune_thresholds": true,
+    "val_only": false,
+    "delete_ckpt": true
+  }
+}

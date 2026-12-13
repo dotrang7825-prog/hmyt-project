@@ -1,0 +1,10 @@
+{
+  "backbone": 27.82,
+  "corr": 1.378,
+  "clin": 0.002,
+  "film": 0.2,
+  "head": 0.824,
+  "eye_head": 0.006,
+  "TOTAL": 30.23,
+  "TRAINABLE": 30.23
+}

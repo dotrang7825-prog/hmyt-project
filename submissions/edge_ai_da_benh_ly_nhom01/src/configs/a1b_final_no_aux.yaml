@@ -1,0 +1,5 @@
+# [MỚI] A2 (mô hình cuối, BCE) bỏ đầu phụ từng mắt -> đóng góp riêng của đầu phụ
+_base_: a2_full_bce.yaml
+name: a1b_final_no_aux
+model: {aux_eye: false}
+train: {aux_weight: 0.0}

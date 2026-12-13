@@ -1,0 +1,4 @@
+# [BỎ-MỘT] E6 thay ASL bằng BCE thường
+_base_: e6_proposed_full.yaml
+name: a2_full_bce
+train: {loss: bce}

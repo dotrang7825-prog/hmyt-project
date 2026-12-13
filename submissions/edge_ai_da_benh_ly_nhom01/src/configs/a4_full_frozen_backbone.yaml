@@ -1,0 +1,5 @@
+# [BỎ PHẦN NHIỀU THAM SỐ NHẤT KHỎI QUÁ TRÌNH HỌC] E6 nhưng ĐÓNG BĂNG backbone (~28M/~31M tham số),
+# chỉ học phần hợp nhất + lâm sàng + đầu phân loại -> backbone tinh chỉnh đóng góp bao nhiêu?
+_base_: e6_proposed_full.yaml
+name: a4_full_frozen_backbone
+model: {freeze_backbone: true}

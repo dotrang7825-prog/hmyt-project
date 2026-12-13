@@ -1,0 +1,4 @@
+# [C1 – đối chứng backbone] EfficientNet-B3 (backbone của bản cũ), giữ nguyên DCNet
+_base_: base.yaml
+name: e3b_effnetb3_dcnet
+model: {backbone: efficientnet_b3.ra2_in1k, fusion: dcnet, drop_path: 0.1}

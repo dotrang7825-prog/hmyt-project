@@ -1,0 +1,4 @@
+# [Baseline] Li et al. 2021 [4]: CNN + CỘNG đặc trưng hai mắt
+_base_: base.yaml
+name: e1_li2021_resnet50_sum
+model: {backbone: resnet50.tv_in1k, fusion: sum, drop_path: 0.0}

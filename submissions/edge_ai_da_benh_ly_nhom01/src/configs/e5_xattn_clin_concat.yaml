@@ -1,0 +1,5 @@
+# [C3a] + dữ liệu lâm sàng, ghép muộn kiểu HyMNet [15]  (so với E4)
+_base_: base.yaml
+name: e5_xattn_clin_concat
+model: {fusion: xattn, clinical: concat}
+data: {swap_prob: 0.5, clin_dropout: 0.1}

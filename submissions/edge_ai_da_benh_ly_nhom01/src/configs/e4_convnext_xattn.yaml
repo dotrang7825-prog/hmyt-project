@@ -1,0 +1,5 @@
+# [C2] Đổi mô-đun hai mắt: Transformer chú ý chéo + gộp đối xứng + tráo mắt  (so với E3)
+_base_: base.yaml
+name: e4_convnext_xattn
+model: {fusion: xattn}
+data: {swap_prob: 0.5}

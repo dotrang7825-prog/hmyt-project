@@ -1,0 +1,4 @@
+# [BỎ-MỘT] E6 thay mô-đun xattn bằng DCNet (giữ lâm sàng, nhãn phụ, ASL)
+_base_: e6_proposed_full.yaml
+name: a3_full_dcnet_fusion
+model: {fusion: dcnet}

@@ -1,0 +1,54 @@
+# ============================================================================
+# CẤU HÌNH GỐC. Mọi file khác kế thừa qua "_base_" và chỉ ghi đè phần khác.
+# Lý do chọn TỪNG giá trị: xem HUONG_DAN.md, mục 6.
+# ============================================================================
+name: base
+seed: 42                      # cố định -> cách chia fold & khởi tạo tái lập được
+output_root: runs
+
+data:
+  annotations: data/ODIR-5K/data.xlsx
+  image_dir: cache/img512     # ảnh đã cắt viền + đưa về 512x512 bằng src/preprocess.py
+  img_size: 448               # 448 = 14x14 ô đặc trưng (stride 32); giữ tổn thương nhỏ hơn 384 của bản cũ, vừa bộ nhớ T4
+  n_folds: 3                  # 3-fold CV giống DCNet [9] -> so sánh được với bài gốc
+  val_frac: 0.1               # 10% phần train làm VAL (dừng sớm + chọn ngưỡng)
+  split_file: runs/splits.csv
+  drop_bad_images: true       # loại ca "no fundus image / anterior segment / optic disk invisible"
+  mirror_right: true          # lật ngang CỐ ĐỊNH mắt phải -> cùng hướng giải phẫu với mắt trái
+  clin_dropout: 0.0
+  swap_prob: 0.0
+  num_workers: 4
+  limit: null
+
+model:
+  backbone: convnext_tiny.fb_in1k
+  pretrained: true            # trọng số ImageNet-1K
+  freeze_backbone: false
+  fusion: xattn
+  clinical: none
+  aux_eye: false
+  dropout: 0.3
+  drop_path: 0.1              # stochastic depth mặc định của ConvNeXt-T [14]
+  xattn_layers: 2
+  xattn_dim: 256
+
+train:
+  epochs: 30
+  patience: 6                 # dừng sớm nếu 6 epoch liền không cải thiện Final trên VAL
+  batch_size: 16              # 16 bệnh nhân = 32 ảnh/lô, vừa 15 GB của T4 với AMP
+  accum_steps: 1
+  lr_backbone: 1.0e-4         # phần đã tiền huấn luyện: lr nhỏ để không phá đặc trưng ImageNet
+  lr_head: 1.0e-3             # phần khởi tạo ngẫu nhiên: lr lớn hơn 10 lần
+  weight_decay: 0.05          # như công thức huấn luyện ConvNeXt [14]
+  warmup_epochs: 1
+  loss: bce                   # bce | focal | asl
+  asl: {gamma_neg: 4.0, gamma_pos: 0.0, clip: 0.05}   # giá trị khuyến nghị của tác giả ASL
+  pos_weight: false
+  aux_weight: 0.0
+  amp: true
+  clip_grad: 5.0
+
+eval:
+  tune_thresholds: false
+  val_only: false             # true = chế độ dò thông số: chỉ đánh giá trên VAL, không mở TEST
+  delete_ckpt: true

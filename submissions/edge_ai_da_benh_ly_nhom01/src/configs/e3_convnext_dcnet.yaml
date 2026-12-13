@@ -1,0 +1,4 @@
+# [C1] Đổi backbone: ConvNeXt-Tiny, giữ nguyên DCNet  (so với E2)
+_base_: base.yaml
+name: e3_convnext_dcnet
+model: {fusion: dcnet}

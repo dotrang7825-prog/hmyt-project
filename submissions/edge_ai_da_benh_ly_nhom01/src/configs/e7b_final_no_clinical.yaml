@@ -1,0 +1,5 @@
+# [MỚI] A2 (mô hình cuối, BCE) bỏ dữ liệu lâm sàng -> đóng góp riêng của tuổi/giới trên mô hình cuối
+_base_: a2_full_bce.yaml
+name: e7b_final_no_clinical
+model: {clinical: none}
+data: {clin_dropout: 0.0}

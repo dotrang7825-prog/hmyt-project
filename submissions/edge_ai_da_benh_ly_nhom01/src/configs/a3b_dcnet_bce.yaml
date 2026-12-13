@@ -1,0 +1,5 @@
+# [MỚI] A2 (mô hình cuối, BCE) nhưng thay Transformer hai mắt bằng DCNet
+# = A3 bỏ ASL. Kiểm tra: DCNet + BCE có vượt A2 không?
+_base_: a2_full_bce.yaml
+name: a3b_dcnet_bce
+model: {fusion: dcnet}

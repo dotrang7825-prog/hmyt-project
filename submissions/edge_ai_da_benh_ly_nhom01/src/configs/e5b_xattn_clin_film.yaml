@@ -1,0 +1,5 @@
+# [C3b] + dữ liệu lâm sàng, FiLM  (so với E4 và E5)
+_base_: base.yaml
+name: e5b_xattn_clin_film
+model: {fusion: xattn, clinical: film}
+data: {swap_prob: 0.5, clin_dropout: 0.1}
