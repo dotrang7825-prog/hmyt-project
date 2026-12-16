@@ -63,6 +63,8 @@ def save_preds(r, path, fold, ths=None):
 def run_fold(cfg, df, fold, out_dir, dev):
     t, ev = cfg["train"], cfg["eval"]
     tr, va, te = train_val_test(df, fold, cfg["data"].get("val_frac", 0.1), cfg["seed"])
+    assert set(tr["pid"]).isdisjoint(set(va["pid"])), "Rò rỉ bệnh nhân giữa Train và Val!"
+    assert set(tr["pid"]).isdisjoint(set(te["pid"])), "Rò rỉ bệnh nhân giữa Train và Test!"
     stats = clinical_stats(tr)
     print(f"\n===== FOLD {fold}: train={len(tr)} val={len(va)} test={len(te)} bệnh nhân =====")
     dl_tr, dl_va = make_loader(cfg, tr, True, stats), make_loader(cfg, va, False, stats)
