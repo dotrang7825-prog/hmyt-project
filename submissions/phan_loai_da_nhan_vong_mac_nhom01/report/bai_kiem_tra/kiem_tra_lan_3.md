@@ -157,3 +157,11 @@
 - Không mở đủ 2 PR nội bộ giữa các nhánh `gd` trên fork; quá trình rà soát/nghiệm thu tập trung tại PR #40 trên nhánh `submit/phan_loai_da_nhan_vong_mac-nhom01` (PR #8 đã đóng).
 - Bổ sung 95% CI: chưa xuất đầy đủ cho mọi dòng tổng hợp trong log/CSV hiện tại (đối chiếu mục A.2 và E.1).
 - Nguồn gốc KT1 (19/10/2026): https://docs.google.com/document/d/1u8px8-notUU0kHwxbZudq6IVh1t4oRSx/edit?rtpof=true
+---
+
+## Phần F. Khai báo sử dụng AI
+
+- **Phạm vi sử dụng công cụ AI:** Hỗ trợ rà soát mã nguồn, kiểm tra tính nhất quán số liệu, chuẩn hóa cấu trúc văn bản Markdown/bảng biểu và rà soát định dạng hồ sơ nộp bài.
+- **Phần do nhóm tự thực hiện:** Thiết kế/chạy toàn bộ thực nghiệm trên dữ liệu `ODIR-5K` / `OIA-ODIR`, thu thập log/kết quả, kiểm chứng đối chiếu số liệu từ file kết quả gốc và kiểm duyệt nội dung cuối cùng.
+- **Cam kết trách nhiệm & ẩn danh:** Hai thành viên (`20233786`, `20233814`) chịu trách nhiệm hoàn toàn về tính chính xác, khả năng tái lập và liêm chính học thuật của báo cáo (chi tiết đầy đủ tại mục `IX. TUYÊN BỐ SỬ DỤNG AI` trong `report_ver2.docx`).
+- **Tuyên bố về liêm chính lịch sử:** Không sửa ngược nội dung `kiem_tra_lan_2.md` (chuyển bằng `git mv`, đối chiếu `1b6c9d6` -> `HEAD` diff rỗng); mọi đính chính thực hiện ở `Phần 0` của file này và không force-push xóa commit đã nộp.
